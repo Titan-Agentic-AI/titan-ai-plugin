@@ -1,4 +1,4 @@
-# TitanConnect — Actions Reference (Amazon Ads writes — REAL MONEY)
+# Titan AI Amazon MCP - Actions Reference (Amazon Ads writes — REAL MONEY)
 
 **⚠️ Read this entire file before calling any `write` tool. ⚠️**
 

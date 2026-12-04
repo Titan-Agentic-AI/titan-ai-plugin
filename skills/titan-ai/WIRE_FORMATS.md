@@ -1,4 +1,4 @@
-# TitanConnect — Wire Format Reference (`write` body shapes)
+# Titan AI Amazon MCP - Wire Format Reference (`write` body shapes)
 
 Verified 2026-04-26 against staging Nexus. Wrong shape = 400 with a misleading error.
 
@@ -952,8 +952,9 @@ Reads — no approval. `sellerId` injected; segments are asin-scoped and marketp
 //       "total": 2380, "page": 1, "pageSize": 5, "totalPages": 476, "hasNext": true }
 //  ⚠ total (2380) is the KEYWORD count, NOT the family count.
 
-// get_keyword_family_members  (POST /v1/tools/relevancy/keywords/families/members — PLURAL)
-{ "datasetId": 187821, "familyId": "family_1560217822" }   // the singular …/family/members 404s
+// get_keyword_family_members  (internal API: POST /v1/tools/relevancy/keywords/families/members, PLURAL;
+//                               Nexus API: POST /v1/tools/relevancy/keywords/family/members, singular)
+{ "datasetId": 187821, "familyId": "family_1560217822" }   // the tool sends the spelling its host has
 //  -> { "familyId": "…", "rootPhrase": "…", "members": [<relevancy keyword rows>],
 //       "total": …, "page": …, "hasNext": … }
 
@@ -963,7 +964,7 @@ Reads — no approval. `sellerId` injected; segments are asin-scoped and marketp
 ```
 
 - **`familyId` is an opaque STRING** (`"family_1560217822"`), not a number — pass it verbatim to `get_keyword_family_members`; never quote it to the user.
-- **Members route is PLURAL** `…/keywords/families/members` — the announced singular `…/family/members` 404s.
+- **Members route differs by host**: PLURAL `…/keywords/families/members` on the internal API (x-api-key), singular `…/family/members` on the Nexus API (member OAuth). Each host answers 404 on the other's spelling (probed 2026-12-03). The tool picks the spelling for you; you never choose it.
 - **`families.total` = keyword count, NOT family count** — it equals `get_keyword_relevancy`'s `total`.
 - **`ppcCheck` is opt-in** (default off): adds `inPpc` / `adTypes` (SP/SB/SD) / `matchTypes` (EXACT/PHRASE/BROAD). The dataset-list competitors also gain `marketDepth` / `rankedKeywords`.
 

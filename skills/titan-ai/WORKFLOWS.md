@@ -1,4 +1,4 @@
-# TitanConnect — Specialized Workflows
+# Titan AI Amazon MCP - Specialized Workflows
 
 These are task-specific patterns within the [Knowledge-First Workflow](./SKILL.md#knowledge-first-workflow). Run only the steps needed for the user's request. Knowledge tracks below apply only when the user requests Titan guidance or a Titan framework analysis. Data-only requests skip every knowledge step and require no Sources section. Cite retrieved content whenever it supports an answer.
 
@@ -11,8 +11,8 @@ are server-side session state that persists across calls; a single account /
 single store is auto-selected. Skip this whole workflow if the user has one
 account (auto-selected) or you already switched this session. Before committing a
 write batch, state the active account + seller you're writing to (confirm with a
-free `get_active_account` probe rather than re-running discovery — a failed write
-spends a real write attempt). Every write result also echoes `activeContext` (the
+`get_active_account` probe rather than re-running discovery; a failed write
+changes nothing and must be sent again). Every write result also echoes `activeContext` (the
 account + seller + marketplace it hit) — verify it matches what the user
 intended. See SKILL.md → "Required Workflow".
 
@@ -27,7 +27,7 @@ To **link a new Titan Tools account**:
 
 ```
 1. link_account → returns { authUrl, linkSessionId, completionCodeHint, expiresInSeconds }
-2. Share authUrl with the user; they consent in Titan Tools and land on a TitanConnect success page
+2. Share authUrl with the user; they consent in Titan Tools and land on a Titan AI Amazon MCP success page
 3a. (Local)  complete_link({ linkSessionId }) — poll if status='pending'
 3b. (Remote, e.g. Claude.ai custom connector) ask the user to paste the
     completion code from the success page → complete_link({ completionCode })
@@ -73,7 +73,7 @@ KNOWLEDGE TRACK (only when Titan strategy is requested):
   + fetch_framework("ppc_3_0") for the build rationale. Cite it.
 
 PRE-FLIGHT:
-- get_active_account (free, no approval) → confirm the right account + store
+- get_active_account (no approval) → confirm the right account + store
   are active BEFORE any write. Establish context if missing.
 
 DATA TRACK (sequential — each step feeds the next; batch items WITHIN a step):
@@ -638,9 +638,9 @@ Alternative pattern when "top N by spend regardless of status" is acceptable: pu
 
 ---
 
-## Keyword Research Workflows (titan-connect-only tools)
+## Keyword Research Workflows (Titan AI Amazon MCP only tools)
 
-The following workflows use the titan-connect-only keyword tools, all over the
+The following workflows use keyword tools only Titan AI Amazon MCP has, all over the
 HTTP `/v1/krt/*` + `/v1/tools/relevancy/*` APIs (fast, no cold-store warm-up):
 `get_ppc_audit`, `get_keyword_ranks`, `get_keyword_rank_history`,
 `get_keyword_tracking_limits`, `get_keyword_labels`, `get_keyword_tags`,
